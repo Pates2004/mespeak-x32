@@ -311,20 +311,20 @@ public class TtsSettingsActivity extends PreferenceActivity {
         return multiplier;
     }
 
-    private static SeekBarPreference createPausePreference(Context context, String key, int titleRes, int maximum) {
+    private static SeekBarPreference createPausePreference(Context context, String key, int titleRes) {
         final SeekBarPreference preference = new SeekBarPreference(context);
         preference.setTitle(titleRes);
         preference.setDialogTitle(titleRes);
         preference.setKey(key);
         preference.setPersistent(true);
         preference.setMin(0);
-        preference.setMax(maximum);
+        preference.setMax(VoiceSettings.PAUSE_MAX_STEPS);
         preference.setDefaultValue(0);
         preference.setDisplayMultiplier(VoiceSettings.PAUSE_STEP_MS);
         preference.setFormatter(context.getString(R.string.formatter_ms));
         preference.setOnPreferenceChangeListener(mOnPreferenceChanged);
         final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(storageContext);
-        preference.setProgress(VoiceSettings.getPauseSteps(prefs, key, maximum));
+        preference.setProgress(VoiceSettings.getPauseSteps(prefs, key));
         return preference;
     }
 
@@ -656,11 +656,11 @@ public class TtsSettingsActivity extends PreferenceActivity {
         group.addPreference(createSeekBarPreference(context, engine.PitchRange, VoiceSettings.PREF_PITCH_RANGE, R.string.espeak_pitch_range));
         group.addPreference(createSeekBarPreference(context, engine.Volume, VoiceSettings.PREF_VOLUME, R.string.espeak_volume));
         group.addPreference(createPausePreference(context, VoiceSettings.PREF_WORD_GAP,
-                R.string.setting_word_gap, VoiceSettings.WORD_GAP_MAX_STEPS));
+                R.string.setting_word_gap));
         group.addPreference(createPausePreference(context, VoiceSettings.PREF_PHRASE_PAUSE,
-                R.string.setting_phrase_pause, VoiceSettings.PHRASE_PAUSE_MAX_STEPS));
+                R.string.setting_phrase_pause));
         group.addPreference(createPausePreference(context, VoiceSettings.PREF_SENTENCE_PAUSE,
-                R.string.setting_sentence_pause, VoiceSettings.SENTENCE_PAUSE_MAX_STEPS));
+                R.string.setting_sentence_pause));
         final TtsSettingsActivity activity = (TtsSettingsActivity) context;
         activity.preview = new SpeechPreviewPreference(activity, activity.previewText);
         group.addPreference(activity.preview);

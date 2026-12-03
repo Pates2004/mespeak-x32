@@ -34,9 +34,7 @@ public class VoiceSettings {
     public static final String PREF_PITCH_RANGE = "espeak_pitch_range";
     public static final String PREF_VOLUME = "espeak_volume";
     static final int PAUSE_STEP_MS = 10;
-    static final int WORD_GAP_MAX_STEPS = 30;
-    static final int PHRASE_PAUSE_MAX_STEPS = 50;
-    static final int SENTENCE_PAUSE_MAX_STEPS = 100;
+    static final int PAUSE_MAX_STEPS = 100;
     static final String PREF_WORD_GAP = "espeak_word_gap_steps";
     static final String PREF_PHRASE_PAUSE = "espeak_phrase_pause_steps";
     static final String PREF_SENTENCE_PAUSE = "espeak_sentence_pause_steps";
@@ -227,15 +225,15 @@ public class VoiceSettings {
         }
     }
 
-    static int getPauseSteps(SharedPreferences preferences, String key, int maximum) {
-        return clampRate(getRatePreferenceValue(preferences, key, 0), 0, maximum);
+    static int getPauseSteps(SharedPreferences preferences, String key) {
+        return clampRate(getRatePreferenceValue(preferences, key, 0), 0, PAUSE_MAX_STEPS);
     }
 
     void applyPauses() {
         mEngine.setPauses(
-                getPauseSteps(mPreferences, PREF_WORD_GAP, WORD_GAP_MAX_STEPS),
-                getPauseSteps(mPreferences, PREF_PHRASE_PAUSE, PHRASE_PAUSE_MAX_STEPS) * PAUSE_STEP_MS,
-                getPauseSteps(mPreferences, PREF_SENTENCE_PAUSE, SENTENCE_PAUSE_MAX_STEPS) * PAUSE_STEP_MS);
+                getPauseSteps(mPreferences, PREF_WORD_GAP),
+                getPauseSteps(mPreferences, PREF_PHRASE_PAUSE) * PAUSE_STEP_MS,
+                getPauseSteps(mPreferences, PREF_SENTENCE_PAUSE) * PAUSE_STEP_MS);
     }
 
     public int getPitch() {

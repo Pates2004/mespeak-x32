@@ -401,12 +401,9 @@ void SetParameter(int parameter, int value, int relative)
 
 	case espeakPHRASEPAUSE:
 	case espeakSENTENCEPAUSE:
-	{
-		const int maximum = parameter == espeakPHRASEPAUSE ? 500 : 1000;
 		if(new_value < 0) new_value = 0;
-		if(new_value > maximum) new_value = maximum;
+		if(new_value > 1000) new_value = 1000;
 		break;
-	}
 
 	case espeakEMPHASIS:
 		if(new_value < 0) new_value = 0;

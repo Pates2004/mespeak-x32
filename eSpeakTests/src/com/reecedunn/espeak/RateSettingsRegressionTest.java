@@ -300,12 +300,11 @@ public class RateSettingsRegressionTest {
                 screen.onActivity(activity -> {
                     PreferenceFragment fragment = (PreferenceFragment) activity.getFragmentManager()
                             .findFragmentById(android.R.id.content);
-                    int[] maximums = {30, 50, 100};
                     for (int i = 0; i < keys.length; i++) {
                         SeekBarPreference preference = (SeekBarPreference) fragment.findPreference(keys[i]);
                         assertNotNull(preference);
                         assertEquals(0, preference.getDefaultValue());
-                        assertEquals(maximums[i], preference.getMax());
+                        assertEquals(100, preference.getMax());
                         assertEquals("0 ms", preference.getSummary().toString());
                         assertEquals("30 ms", preference.formatValue(3));
                     }
@@ -315,9 +314,9 @@ public class RateSettingsRegressionTest {
             String text = "Pierwsza fraza, druga fraza. Kolejne zdanie.";
             long baseline = synthesizeLength(tts, saved, sample, 175, text);
             for (String key : keys) {
-                assertTrue(saved.edit().putString(key, "20").commit());
+                assertTrue(saved.edit().putString(key, "100").commit());
                 long withPause = synthesizeLength(tts, saved, sample, 175, text);
-                assertTrue(key + " should add audible silence", withPause > baseline + 6000);
+                assertTrue(key + " should add audible silence", withPause > baseline + 40000);
                 assertTrue(saved.edit().remove(key).commit());
             }
         } finally {

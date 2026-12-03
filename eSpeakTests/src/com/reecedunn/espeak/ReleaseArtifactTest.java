@@ -13,6 +13,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import java.io.File;
 import java.io.FileInputStream;
+import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -27,7 +28,9 @@ public class ReleaseArtifactTest {
         Assume.assumeNotNull(enginePackage);
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         PackageInfo installed = context.getPackageManager().getPackageInfo(enginePackage, 0);
-        assertEquals(BuildConfig.VERSION_CODE, installed.versionCode);
+        int expectedVersion = Integer.parseInt(InstrumentationRegistry.getArguments()
+                .getString("releaseVersion", Integer.toString(BuildConfig.VERSION_CODE)));
+        assertEquals(expectedVersion, installed.versionCode);
         assertEquals(0, installed.applicationInfo.flags & ApplicationInfo.FLAG_DEBUGGABLE);
         CountDownLatch ready = new CountDownLatch(1);
         AtomicInteger init = new AtomicInteger(TextToSpeech.ERROR);
@@ -57,15 +60,26 @@ public class ReleaseArtifactTest {
             assertEquals(1, success.get());
             assertTrue(wave.length() > 1000);
             boolean nonzero = false;
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
             try (FileInputStream input = new FileInputStream(wave)) {
                 byte[] header = new byte[44];
                 assertEquals(44, input.read(header));
                 assertEquals('R', header[0]);
                 assertEquals('W', header[8]);
-                int sample;
-                while ((sample = input.read()) >= 0) nonzero |= sample != 0;
+                byte[] audio = new byte[4096];
+                int count;
+                while ((count = input.read(audio)) >= 0) {
+                    digest.update(audio, 0, count);
+                    for (int i = 0; i < count; i++) nonzero |= audio[i] != 0;
+                }
             }
             assertTrue("Release audio must not be silent", nonzero);
+            StringBuilder fingerprint = new StringBuilder();
+            for (byte value : digest.digest()) fingerprint.append(String.format(Locale.ROOT, "%02x", value & 0xff));
+            Bundle measurement = new Bundle();
+            measurement.putString("mespeakPcmSha256", fingerprint.toString());
+            measurement.putLong("mespeakPcmBytes", wave.length() - 44);
+            InstrumentationRegistry.getInstrumentation().sendStatus(0, measurement);
         } finally {
             speech.shutdown();
             assertTrue(!wave.exists() || wave.delete());
