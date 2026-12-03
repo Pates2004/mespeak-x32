@@ -58,6 +58,24 @@ public class RateSettingsRegressionTest {
     }
 
     @Test
+    public void multiplierChangesBoostAndSmoothLimitsWithoutChangingStandard() {
+        assertTrue(preferences.edit().putString(VoiceSettings.PREF_RATE_MODE, VoiceSettings.RATE_MODE_BOOST)
+                .putString(VoiceSettings.PREF_RATE, "175").commit());
+        assertEquals(525, VoiceSettings.getRateForCaller(preferences, 175, 100));
+        assertTrue(VoiceSettings.setSonicMultiplier(preferences, 10));
+        assertEquals(1750, VoiceSettings.getRateForCaller(preferences, 175, 100));
+        assertEquals(4500, VoiceSettings.getRateForCaller(preferences, 175, Integer.MAX_VALUE));
+        assertTrue(VoiceSettings.setRateMode(preferences, VoiceSettings.RATE_MODE_SMOOTH, 175));
+        assertEquals(1750, VoiceSettings.getRateSliderValue(preferences, 175));
+        assertTrue(VoiceSettings.setSonicMultiplier(preferences, 1));
+        assertEquals(450, VoiceSettings.getRateForCaller(preferences, 175, 100));
+        assertFalse(VoiceSettings.setSonicMultiplier(preferences, 11));
+        assertTrue(VoiceSettings.setRateMode(preferences, VoiceSettings.RATE_MODE_STANDARD, 175));
+        assertTrue(VoiceSettings.setSonicMultiplier(preferences, 10));
+        assertEquals(450, VoiceSettings.getRateForCaller(preferences, 175, 200));
+    }
+
+    @Test
     public void migrationPreservesExistingStandardAndBoostSettings() {
         assertTrue(preferences.edit().putString(VoiceSettings.PREF_RATE, "200").commit());
         assertEquals(VoiceSettings.RATE_MODE_STANDARD, VoiceSettings.getRateMode(preferences));
@@ -186,7 +204,7 @@ public class RateSettingsRegressionTest {
                         assertEquals(expected, preference.getSummary().toString());
                         assertEquals(expected, value.getText().toString());
                         assertEquals(expected, slider.getContentDescription().toString());
-                        assertEquals(VoiceSettings.getRateSliderMaximum(mode) - VoiceSettings.RATE_MINIMUM,
+                        assertEquals(VoiceSettings.getRateSliderMaximum(mode, VoiceSettings.RATE_BOOST_MULTIPLIER) - VoiceSettings.RATE_MINIMUM,
                                 slider.getMax());
                         slider.setProgress(220 - VoiceSettings.RATE_MINIMUM);
                         preference.onProgressChanged(slider, slider.getProgress(), true);

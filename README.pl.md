@@ -2,13 +2,20 @@
 
 [English documentation](README.md)
 
-mespeak 1.44.05-r46 to silnik zamiany tekstu na mowę dla Androida. Integracja
+mespeak 1.44.05-r47 to silnik zamiany tekstu na mowę dla Androida. Integracja
 usługi, ustawień i JNI bazuje na eSpeak NG, a natywny syntezator oraz dane głosów
 pochodzą z rozwijanego klasycznego eSpeak 1.44.05, z naszym polskim słownikiem.
 
 Ta edycja obsługuje ABI `armeabi-v7a` i `x86` i używa identyfikatora `com.pates2004.mespeak.x32`.
 Druga edycja jest dostępna w [mespeak](https://github.com/Pates2004/mespeak).
 Obie mają te same funkcje i dane, a na liście aplikacji nazywają się mespeak.
+
+## Zmiany r47
+
+Mnożnik przyspieszenia można ustawić od ×1 do ×10. Domyślne ×3 zachowuje
+dotychczasowe tempo. Dane głosowe mają wersję r47. Oba słowniki poprawiają
+wymowę rodziny psychiatr…. Domyślny czyta via jako jedno słowo, a mydict
+literuje via i wybrane skróty techniczne.
 
 ## Zmiany r46
 
@@ -144,11 +151,11 @@ raz na proces, więc samo otwarcie ustawień nie resetuje trwającej syntezy.
 
 Dostępne są trzy tryby:
 
-- Płynny — domyślny w nowych ustawieniach, 80–1350 słów na minutę. Do 300 SNM
+- Płynny — domyślny w nowych ustawieniach, do 450 SNM razy mnożnik. Do 300 SNM
   pracuje silnik natywny; powyżej zachowuje tę samą artykulację, a Sonic
   stopniowo skraca dźwięk.
 - Standardowy — dotychczasowy zakres bazowy 80–450 SNM i dotychczasowe zachowanie.
-- Sonic x3 — dotychczasowe trzykrotne podbicie prędkości bazowej.
+- Podkręcanie — mnoży wybrane tempo. Mnożnik ×1 używa zwykłego zakresu.
 
 Dotychczasowy zapisany tryb i efektywna prędkość są zachowywane. Wyjątek:
 stare podbite ustawienie o bazie poniżej 80 przechodzi na tryb płynny, aby

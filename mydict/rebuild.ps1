@@ -67,6 +67,17 @@ if (@(Get-ChildItem -LiteralPath $legacySource -File).Count -ne 2) {
 }
 $legacyList = Read-DictionarySource (Join-Path $legacySource 'pl_list')
 $defaultList = $legacyList
+$legacySpelling = @('usb', 'hdmi', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda', 'spi', 'scsi', 'sata', 'dvi', 'vga', 'ssd', 'hdd')
+$viaPattern = "(?m)^via\tf'aw\|\|i\|\|a\n"
+if ([regex]::Matches($defaultList, $viaPattern).Count -ne 1) { throw 'Expected one alternative via spelling.' }
+$defaultList = [regex]::Replace($defaultList, $viaPattern, '')
+foreach ($word in $legacySpelling) {
+    $pattern = '(?m)^' + [regex]::Escape($word) + '\t\$abbrev\n'
+    if ([regex]::Matches($defaultList, $pattern).Count -ne 1) {
+        throw "Expected one alternative spelling entry: $word"
+    }
+    $defaultList = [regex]::Replace($defaultList, $pattern, '')
+}
 foreach ($change in $changes) {
     $pattern = '(?m)^(' + [regex]::Escape($change.Key) + '\s+)' + [regex]::Escape($change.Old) + '(?=\r?$)'
     if ([regex]::Matches($defaultList, $pattern).Count -ne 1) {
@@ -127,7 +138,7 @@ $canonicalSource = Join-Path $projectRoot 'dictsource'
 if (Test-Path -LiteralPath $canonicalSource) {
     if ((Read-DictionarySource (Join-Path $canonicalSource 'pl_list')) -cne $defaultList -or
         (Read-DictionarySource (Join-Path $canonicalSource 'pl_rules')) -cne $defaultRules) {
-        throw 'Default and alternative sources differ outside the approved number/stress map.'
+        throw 'Default and alternative sources differ outside the approved number, stress and spelling map.'
     }
 }
 

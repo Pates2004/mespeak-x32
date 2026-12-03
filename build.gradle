@@ -42,8 +42,8 @@ android {
         applicationId = "com.pates2004.mespeak.x32"
         minSdk = 21
         targetSdk = 34
-        versionCode = 46
-        versionName = "1.44.05-r46"
+        versionCode = 47
+        versionName = "1.44.05-r47"
         resConfigs "en", "pl"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

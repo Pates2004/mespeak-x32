@@ -47,6 +47,7 @@ public class SeekBarPreference extends DialogPreference implements SeekBar.OnSee
     private int mMax = 100;
     private String mFormatter = "%s";
     private String mRateMode = null;
+    private int mRateMultiplier = VoiceSettings.RATE_BOOST_MULTIPLIER;
 
     public void setProgress(int progress) {
         mProgress = Math.max(mMin, Math.min(mMax, progress));
@@ -98,15 +99,16 @@ public class SeekBarPreference extends DialogPreference implements SeekBar.OnSee
         return mFormatter;
     }
 
-    public void setRateMode(String mode) {
+    public void setRateMode(String mode, int multiplier) {
         mRateMode = mode;
+        mRateMultiplier = multiplier;
         setMin(VoiceSettings.RATE_MINIMUM);
-        setMax(VoiceSettings.getRateSliderMaximum(mode));
+        setMax(VoiceSettings.getRateSliderMaximum(mode, multiplier));
     }
 
     public String formatValue(int value) {
         final int displayValue = mRateMode == null ? Math.max(mMin, Math.min(mMax, value))
-                : VoiceSettings.getRateDisplayValue(mRateMode, value);
+                : VoiceSettings.getRateDisplayValue(mRateMode, value, mRateMultiplier);
         return String.format(getFormatter(), Integer.toString(displayValue));
     }
 
@@ -138,9 +140,10 @@ public class SeekBarPreference extends DialogPreference implements SeekBar.OnSee
     }
 
     private void persistSettings(int progress) {
-        mProgress = Math.max(mMin, Math.min(mMax, progress));
-        String text = Integer.toString(mProgress);
-        callChangeListener(text);
+        final int next = Math.max(mMin, Math.min(mMax, progress));
+        String text = Integer.toString(next);
+        if (!callChangeListener(text)) return;
+        mProgress = next;
         setSummary(formatValue(mProgress));
         if (shouldCommit()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)

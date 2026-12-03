@@ -6,8 +6,13 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r46. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r47. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r47 adds a ×1–×10 speed multiplier with a default of ×3, preserving existing
+preferences. Bundled voice data now use r47. Both Polish dictionaries correct the
+psychiatr… family. The standard dictionary reads via as one word, while mydict
+spells via and selected technical acronyms letter by letter.
 
 Release r46 clears the preview connection timer as soon as the engine responds.
 The timeout still handles a connection that never responds. Bundled voice data
@@ -94,16 +99,12 @@ The dictionary and all bundled data remain exactly r37; their separate data
 version stays r37, so this app-only update does not require re-extracting them.
 There is no new background worker and no claim of measured battery savings.
 
-The speech-rate settings offer smooth, standard and Sonic x3 modes. Smooth
-mode spans 80-1350 WPM, uses native synthesis up to 300 WPM, and retains the
-same native articulation above that point while Sonic gradually compresses
-the audio. Fresh installations default to smooth. Existing standard/boost
-settings retain their effective speed and mode. An older boosted preference
-below the current base-rate minimum migrates to smooth to preserve its
-effective speed instead of increasing it. Changing modes preserves
-the speed where it fits the selected range. Standard and x3 retain the
-previous engine behavior. The independent option to ignore Android's caller
-rate multiplier remains available.
+Speech-rate settings offer smooth, standard and boost modes. Standard uses
+80–450 WPM. Smooth starts with native synthesis and introduces Sonic over 300
+WPM. Boost multiplies the selected rate. The default ×3 retains the previous
+range. ×1 uses the ordinary range, and higher multipliers extend the range
+up to 450 WPM times the multiplier. Changing modes preserves speed where
+possible. The option to ignore Android's requested rate remains independent.
 
 Appearance follows the system by default, with explicit light and dark
 overrides. The primary system language selects Polish only when it is Polish;

@@ -36,6 +36,7 @@
 #include <Log.h>
 
 #define BUFFER_SIZE_IN_MILLISECONDS 300
+#define MAX_SONIC_TARGET (espeakRATE_MAXIMUM * 10)
 
 /* These are helpers for converting a jstring to wchar_t*.
  *
@@ -585,7 +586,7 @@ JNIEXPORT jboolean
 JNICALL Java_com_reecedunn_espeak_SpeechSynthesis_nativeSetSonicRate(
     JNIEnv *env, jobject object, jint rate) {
   if (rate > espeakRATE_MAXIMUM) {
-    if (rate > espeakRATE_MAXIMUM * 3) rate = espeakRATE_MAXIMUM * 3;
+    if (rate > MAX_SONIC_TARGET) rate = MAX_SONIC_TARGET;
     int adjusted_rate = espeak_SetSonicRate((int) rate);
     sonic_speed = (float) adjusted_rate / (float) espeakRATE_NORMAL;
   } else {
@@ -601,7 +602,7 @@ JNICALL Java_com_reecedunn_espeak_SpeechSynthesis_nativeSetSmoothRate(
   // Match the Java native-rate cap. Unlike legacy boost, keep exactly the same
   // core timing on either side of the handoff; only Sonic's factor changes.
   const int threshold = 300;
-  if (rate > espeakRATE_MAXIMUM * 3) rate = espeakRATE_MAXIMUM * 3;
+  if (rate > MAX_SONIC_TARGET) rate = MAX_SONIC_TARGET;
   espeak_SetSonicRate(0);
   sonic_speed = rate > threshold ? (float) rate / (float) threshold : 1.0f;
   return JNI_TRUE;

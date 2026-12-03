@@ -37,8 +37,10 @@ public class VoiceSettings {
     public static final String PREF_PUNCTUATION_CHARACTERS = "espeak_punctuation_characters";
     public static final String PREF_RATE_BOOST = "espeak_rate_boost";
     public static final String PREF_RATE_MODE = "espeak_rate_mode";
+    public static final String PREF_SONIC_MULTIPLIER = "espeak_sonic_multiplier";
     public static final String PREF_IGNORE_SYSTEM_RATE = "espeak_ignore_system_rate";
     public static final int RATE_BOOST_MULTIPLIER = 3;
+    public static final int MAX_SONIC_MULTIPLIER = 10;
     public static final String RATE_MODE_SMOOTH = "smooth";
     public static final String RATE_MODE_STANDARD = "standard";
     public static final String RATE_MODE_BOOST = "boost";
@@ -79,7 +81,21 @@ public class VoiceSettings {
 
     public int getRate() {
         return getRateDisplayValue(getRateMode(mPreferences),
-                getRateSliderValue(mPreferences, mEngine.Rate.getDefaultValue()));
+                getRateSliderValue(mPreferences, mEngine.Rate.getDefaultValue()), getSonicMultiplier());
+    }
+
+    public int getSonicMultiplier() {
+        return getSonicMultiplier(mPreferences);
+    }
+
+    public static int getSonicMultiplier(SharedPreferences preferences) {
+        final long value = getRatePreferenceValue(preferences, PREF_SONIC_MULTIPLIER, RATE_BOOST_MULTIPLIER);
+        return value >= 1 && value <= MAX_SONIC_MULTIPLIER ? (int) value : RATE_BOOST_MULTIPLIER;
+    }
+
+    public static boolean setSonicMultiplier(SharedPreferences preferences, int multiplier) {
+        if (multiplier < 1 || multiplier > MAX_SONIC_MULTIPLIER) return false;
+        return preferences.edit().putString(PREF_SONIC_MULTIPLIER, Integer.toString(multiplier)).commit();
     }
 
     public int getRateForCaller(int requestedPercent) {
@@ -89,11 +105,12 @@ public class VoiceSettings {
     public static int getRateForCaller(SharedPreferences preferences, int defaultValue,
                                        int requestedPercent) {
         final String mode = getRateMode(preferences);
-        final int savedRate = getRateDisplayValue(mode, getRateSliderValue(preferences, defaultValue));
+        final int multiplier = getSonicMultiplier(preferences);
+        final int savedRate = getRateDisplayValue(mode, getRateSliderValue(preferences, defaultValue), multiplier);
         final int scale = getBooleanPreference(preferences, PREF_IGNORE_SYSTEM_RATE, false)
                 || requestedPercent <= 0 ? 100 : requestedPercent;
         final long scaledRate = ((long) savedRate * scale) / 100;
-        final int maximum = RATE_MODE_STANDARD.equals(mode) ? RATE_NORMAL_MAXIMUM : RATE_SMOOTH_MAXIMUM;
+        final int maximum = RATE_NORMAL_MAXIMUM * (RATE_MODE_STANDARD.equals(mode) ? 1 : multiplier);
         return clampRate(scaledRate, RATE_MINIMUM, maximum);
     }
 
@@ -136,17 +153,18 @@ public class VoiceSettings {
         if (!isRateMode(mode)) throw new IllegalArgumentException("Unknown speech-rate mode: " + mode);
         final String previousMode = getRateMode(preferences);
         final int previousRate = getRateSliderValue(preferences, defaultValue);
-        final int effectiveRate = getRateDisplayValue(previousMode, previousRate);
+        final int multiplier = getSonicMultiplier(preferences);
+        final int effectiveRate = getRateDisplayValue(previousMode, previousRate, multiplier);
         final int storedRate = RATE_MODE_BOOST.equals(mode)
-                ? (effectiveRate + RATE_BOOST_MULTIPLIER / 2) / RATE_BOOST_MULTIPLIER : effectiveRate;
+                ? (effectiveRate + multiplier / 2) / multiplier : effectiveRate;
         return preferences.edit().putString(PREF_RATE_MODE, mode)
                 .putString(PREF_RATE, Integer.toString(clampRate(storedRate,
-                        RATE_MINIMUM, getRateSliderMaximum(mode))))
+                        RATE_MINIMUM, getRateSliderMaximum(mode, multiplier))))
                 .putBoolean(PREF_RATE_BOOST, RATE_MODE_BOOST.equals(mode)).commit();
     }
 
-    public static int getRateSliderMaximum(String mode) {
-        return RATE_MODE_SMOOTH.equals(mode) ? RATE_SMOOTH_MAXIMUM : RATE_NORMAL_MAXIMUM;
+    public static int getRateSliderMaximum(String mode, int multiplier) {
+        return RATE_NORMAL_MAXIMUM * (RATE_MODE_SMOOTH.equals(mode) ? multiplier : 1);
     }
 
     public static int getRateSliderValue(SharedPreferences preferences, int defaultValue) {
@@ -156,12 +174,12 @@ public class VoiceSettings {
                 getRatePreferenceValue(preferences, PREF_DEFAULT_RATE, 100)));
         final long fallback = (legacyPercent * safeDefault) / 100;
         return clampRate(getRatePreferenceValue(preferences, PREF_RATE, fallback),
-                RATE_MINIMUM, getRateSliderMaximum(mode));
+                RATE_MINIMUM, getRateSliderMaximum(mode, getSonicMultiplier(preferences)));
     }
 
-    public static int getRateDisplayValue(String mode, int sliderValue) {
-        final int boundedValue = clampRate(sliderValue, RATE_MINIMUM, getRateSliderMaximum(mode));
-        return RATE_MODE_BOOST.equals(mode) ? boundedValue * RATE_BOOST_MULTIPLIER : boundedValue;
+    public static int getRateDisplayValue(String mode, int sliderValue, int multiplier) {
+        final int boundedValue = clampRate(sliderValue, RATE_MINIMUM, getRateSliderMaximum(mode, multiplier));
+        return RATE_MODE_BOOST.equals(mode) ? boundedValue * multiplier : boundedValue;
     }
 
     private static int clampRate(long value, int minimum, int maximum) {

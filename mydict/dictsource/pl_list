@@ -19,6 +19,22 @@ itd	$abbrev
 itp	$abbrev
 etc	$abbrev
 via	f'aw||i||a
+usb	$abbrev
+hdmi	$abbrev
+pci	$abbrev
+pcie	$abbrev
+nvme	$abbrev
+dsi	$abbrev
+csi	$abbrev
+gpio	$abbrev
+nvda	$abbrev
+spi	$abbrev
+scsi	$abbrev
+sata	$abbrev
+dvi	$abbrev
+vga	$abbrev
+ssd	$abbrev
+hdd	$abbrev
 
 // Exact colloquial word: keep hard z before i ("ziko", not "źiko").
 ziko	z_,ikO

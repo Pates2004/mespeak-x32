@@ -239,7 +239,7 @@ public class TtsSettingsActivity extends PreferenceActivity {
 
         final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(storageContext);
         if (VoiceSettings.PREF_RATE.equals(key)) {
-            pref.setRateMode(VoiceSettings.getRateMode(prefs));
+            pref.setRateMode(VoiceSettings.getRateMode(prefs), VoiceSettings.getSonicMultiplier(prefs));
             pref.setProgress(VoiceSettings.getRateSliderValue(prefs, defaultValue));
             return pref;
         }
@@ -277,11 +277,38 @@ public class TtsSettingsActivity extends PreferenceActivity {
             }
             mode.setValue(selection);
             updateRateModeSummary(mode);
-            rate.setRateMode(selection);
+            rate.setRateMode(selection, VoiceSettings.getSonicMultiplier(prefs));
             rate.setProgress(VoiceSettings.getRateSliderValue(prefs, defaultValue));
             return true;
         });
         return mode;
+    }
+
+    private static Preference createSonicMultiplierPreference(Context context, SeekBarPreference rate,
+                                                               int defaultRate) {
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(storageContext);
+        final SeekBarPreference multiplier = new SeekBarPreference(context);
+        multiplier.setKey(VoiceSettings.PREF_SONIC_MULTIPLIER);
+        multiplier.setTitle(R.string.setting_sonic_multiplier);
+        multiplier.setDialogTitle(R.string.setting_sonic_multiplier);
+        multiplier.setPersistent(false);
+        multiplier.setMin(1);
+        multiplier.setMax(VoiceSettings.MAX_SONIC_MULTIPLIER);
+        multiplier.setDefaultValue(VoiceSettings.RATE_BOOST_MULTIPLIER);
+        multiplier.setFormatter(context.getString(R.string.formatter_multiplier));
+        multiplier.setProgress(VoiceSettings.getSonicMultiplier(prefs));
+        multiplier.setOnPreferenceChangeListener((preference, value) -> {
+            final int selected = Integer.parseInt(value.toString());
+            if (!VoiceSettings.setSonicMultiplier(prefs, selected)) {
+                new android.app.AlertDialog.Builder(context).setMessage(R.string.rate_mode_save_error)
+                        .setPositiveButton(android.R.string.ok, null).show();
+                return false;
+            }
+            rate.setRateMode(VoiceSettings.getRateMode(prefs), selected);
+            rate.setProgress(VoiceSettings.getRateSliderValue(prefs, defaultRate));
+            return true;
+        });
+        return multiplier;
     }
 
     private static void updateRateModeSummary(ListPreference preference) {
@@ -605,6 +632,7 @@ public class TtsSettingsActivity extends PreferenceActivity {
         final SeekBarPreference rate = createSeekBarPreference(context, engine.Rate,
                 VoiceSettings.PREF_RATE, R.string.setting_default_rate);
         group.addPreference(createRateModePreference(context, rate, engine.Rate.getDefaultValue()));
+        group.addPreference(createSonicMultiplierPreference(context, rate, engine.Rate.getDefaultValue()));
         group.addPreference(rate);
         group.addPreference(createIgnoreSystemRatePreference(context));
         group.addPreference(createSeekBarPreference(context, engine.Pitch, VoiceSettings.PREF_PITCH, R.string.setting_default_pitch));

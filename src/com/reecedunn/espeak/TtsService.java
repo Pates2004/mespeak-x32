@@ -517,7 +517,7 @@ public class TtsService extends TextToSpeechService {
 
         final int rate = settings.getRateForCaller(request.getSpeechRate());
         final int normalMaximum = mEngine.Rate.getMaxValue();
-        if (settings.isSmoothRateEnabled()) {
+        if (settings.isSmoothRateEnabled() && settings.getSonicMultiplier() > 1) {
             mEngine.Rate.setValue(Math.min(rate, VoiceSettings.RATE_SMOOTH_THRESHOLD));
             mEngine.setSmoothRate(rate);
         } else {
