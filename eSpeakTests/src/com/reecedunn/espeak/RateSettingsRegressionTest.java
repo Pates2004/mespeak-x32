@@ -267,8 +267,81 @@ public class RateSettingsRegressionTest {
         }
     }
 
+    @Test
+    public void additionalPausesAdjustSpeechAndShowMilliseconds() throws Exception {
+        Context storage = EspeakApp.getStorageContext();
+        assertTrue(CheckVoiceData.ensureVoiceData(storage));
+        SharedPreferences saved = PreferenceManager.getDefaultSharedPreferences(storage);
+        String[] keys = { VoiceSettings.PREF_WORD_GAP, VoiceSettings.PREF_PHRASE_PAUSE,
+                VoiceSettings.PREF_SENTENCE_PAUSE };
+        String[] oldValues = new String[keys.length];
+        for (int i = 0; i < keys.length; i++) oldValues[i] = saved.getString(keys[i], null);
+        Map<String, ?> previous = saved.getAll();
+
+        CountDownLatch ready = new CountDownLatch(1);
+        AtomicInteger status = new AtomicInteger(TextToSpeech.ERROR);
+        TextToSpeech tts = new TextToSpeech(context, result -> {
+            status.set(result);
+            ready.countDown();
+        }, context.getPackageName());
+        File sample = new File(context.getCacheDir(), "additional-pauses.wav");
+        try {
+            assertTrue(ready.await(15, TimeUnit.SECONDS));
+            assertEquals(TextToSpeech.SUCCESS, status.get());
+            assertTrue(tts.setLanguage(new Locale("pl", "PL")) >= TextToSpeech.LANG_AVAILABLE);
+            SharedPreferences.Editor setup = saved.edit()
+                    .putString(VoiceSettings.PREF_RATE_MODE, VoiceSettings.RATE_MODE_STANDARD)
+                    .putBoolean(VoiceSettings.PREF_RATE_BOOST, false);
+            for (String key : keys) setup.remove(key);
+            assertTrue(setup.commit());
+
+            try (ActivityScenario<TtsSettingsActivity> screen = ActivityScenario.launch(TtsSettingsActivity.class)) {
+                waitForRatePreference(screen);
+                screen.onActivity(activity -> {
+                    PreferenceFragment fragment = (PreferenceFragment) activity.getFragmentManager()
+                            .findFragmentById(android.R.id.content);
+                    int[] maximums = {30, 50, 100};
+                    for (int i = 0; i < keys.length; i++) {
+                        SeekBarPreference preference = (SeekBarPreference) fragment.findPreference(keys[i]);
+                        assertNotNull(preference);
+                        assertEquals(0, preference.getDefaultValue());
+                        assertEquals(maximums[i], preference.getMax());
+                        assertEquals("0 ms", preference.getSummary().toString());
+                        assertEquals("30 ms", preference.formatValue(3));
+                    }
+                });
+            }
+
+            String text = "Pierwsza fraza, druga fraza. Kolejne zdanie.";
+            long baseline = synthesizeLength(tts, saved, sample, 175, text);
+            for (String key : keys) {
+                assertTrue(saved.edit().putString(key, "20").commit());
+                long withPause = synthesizeLength(tts, saved, sample, 175, text);
+                assertTrue(key + " should add audible silence", withPause > baseline + 6000);
+                assertTrue(saved.edit().remove(key).commit());
+            }
+        } finally {
+            tts.shutdown();
+            restoreRatePreferences(saved, previous);
+            SharedPreferences.Editor restore = saved.edit();
+            for (int i = 0; i < keys.length; i++) {
+                if (oldValues[i] == null) restore.remove(keys[i]);
+                else restore.putString(keys[i], oldValues[i]);
+            }
+            assertTrue(restore.commit());
+            sample.delete();
+        }
+    }
+
     private static long synthesizeLength(TextToSpeech tts, SharedPreferences preferences,
                                          File sample, int rate) throws Exception {
+        return synthesizeLength(tts, preferences, sample, rate,
+                "Pierwszy bezinteresowny człowiek spokojnie przeczytał całe zdanie, "
+                + "aby sprawdzić płynną regulację szybkości oraz wyraźną wymowę.");
+    }
+
+    private static long synthesizeLength(TextToSpeech tts, SharedPreferences preferences,
+                                         File sample, int rate, String text) throws Exception {
         assertTrue(preferences.edit().putString(VoiceSettings.PREF_RATE, Integer.toString(rate)).commit());
         CountDownLatch completed = new CountDownLatch(1);
         AtomicBoolean failed = new AtomicBoolean();
@@ -277,8 +350,6 @@ public class RateSettingsRegressionTest {
             @Override public void onDone(String utteranceId) { completed.countDown(); }
             @Override public void onError(String utteranceId) { failed.set(true); completed.countDown(); }
         });
-        String text = "Pierwszy bezinteresowny człowiek spokojnie przeczytał całe zdanie, "
-                + "aby sprawdzić płynną regulację szybkości oraz wyraźną wymowę.";
         assertEquals(TextToSpeech.SUCCESS, tts.synthesizeToFile(text, new Bundle(), sample, "smooth-" + rate));
         assertTrue("Synthesis timed out", completed.await(15, TimeUnit.SECONDS));
         assertFalse("Synthesis failed", failed.get());

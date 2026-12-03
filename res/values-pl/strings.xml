@@ -19,6 +19,10 @@
   <string name="rate_mode_standard">Standardowy</string>
   <string name="rate_mode_boost">Podkręcanie</string>
   <string name="setting_sonic_multiplier">Mnożnik przyspieszenia</string>
+  <string name="formatter_ms">%s ms</string>
+  <string name="setting_word_gap">Dodatkowa przerwa między słowami</string>
+  <string name="setting_phrase_pause">Dodatkowa przerwa po frazie</string>
+  <string name="setting_sentence_pause">Dodatkowa przerwa po zdaniu</string>
   <string name="formatter_multiplier">×%s</string>
   <string name="rate_mode_help">Płynny używa Sonica powyżej 300 SNM. Standardowy używa zakresu 80–450 SNM. Podkręcanie mnoży wybrane tempo. Mnożnik ×1 wyłącza podkręcanie.</string>
   <string name="rate_mode_save_error">Nie udało się zapisać trybu prędkości. Spróbuj ponownie.</string>

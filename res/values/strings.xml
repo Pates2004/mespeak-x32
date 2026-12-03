@@ -25,6 +25,10 @@
   <string name="rate_mode_standard">Standard</string>
   <string name="rate_mode_boost">Boost</string>
   <string name="setting_sonic_multiplier">Speed multiplier</string>
+  <string name="formatter_ms">%s ms</string>
+  <string name="setting_word_gap">Extra gap between words</string>
+  <string name="setting_phrase_pause">Extra pause after a phrase</string>
+  <string name="setting_sentence_pause">Extra pause after a sentence</string>
   <string name="formatter_multiplier">×%s</string>
   <string name="rate_mode_help">Smooth uses Sonic above 300 WPM. Standard uses 80–450 WPM. Boost multiplies the selected rate. A multiplier of ×1 disables acceleration.</string>
   <string name="rate_mode_save_error">The speech-rate mode could not be saved. Please try again.</string>

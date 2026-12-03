@@ -399,6 +399,15 @@ void SetParameter(int parameter, int value, int relative)
 		if(new_value > (SHRT_MAX/14)) new_value = SHRT_MAX/14;
 		break;
 
+	case espeakPHRASEPAUSE:
+	case espeakSENTENCEPAUSE:
+	{
+		const int maximum = parameter == espeakPHRASEPAUSE ? 500 : 1000;
+		if(new_value < 0) new_value = 0;
+		if(new_value > maximum) new_value = maximum;
+		break;
+	}
+
 	case espeakEMPHASIS:
 		if(new_value < 0) new_value = 0;
 		if(new_value > 4) new_value = 4;

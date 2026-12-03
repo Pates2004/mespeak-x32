@@ -462,6 +462,19 @@ public class SpeechSynthesis {
 
     private native final boolean nativeSetVoiceByProperties(String language, int gender, int age);
 
+    // Parameter identifiers from the bundled eSpeak API.
+    private static final int PARAM_WORD_GAP = 7;
+    private static final int PARAM_PHRASE_PAUSE = 15;
+    private static final int PARAM_SENTENCE_PAUSE = 16;
+
+    void setPauses(int wordGapSteps, int phrasePauseMs, int sentencePauseMs) {
+        synchronized (CoreState.LOCK) {
+            nativeSetParameter(PARAM_WORD_GAP, wordGapSteps);
+            nativeSetParameter(PARAM_PHRASE_PAUSE, phrasePauseMs);
+            nativeSetParameter(PARAM_SENTENCE_PAUSE, sentencePauseMs);
+        }
+    }
+
     private native final boolean nativeSetParameter(int parameter, int value);
 
     private native final int nativeGetParameter(int parameter, int current);

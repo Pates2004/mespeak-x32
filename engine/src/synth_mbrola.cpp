@@ -571,8 +571,9 @@ int MbrolaTranslate(PHONEME_LIST *plist, int n_phonemes, int resume, FILE *f_mbr
 
 		if(pause)
 		{
-			len += PauseLength(pause,0); 
-			ptr += sprintf(ptr,"_ \t%d\n",PauseLength(pause,0));
+			const int pause_ms = PauseLength(pause,0) + p->extra_pause_ms;
+			len += pause_ms;
+			ptr += sprintf(ptr,"_ \t%d\n",pause_ms);
 			pause = 0;
 		}
 

@@ -6,8 +6,18 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r47. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r48. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r48 adds adjustable extra pauses between words (0–300 ms), after
+phrases (0–500 ms) and after sentences (0–1000 ms). All three default to 0 ms
+and use 10 ms steps. The engine provides its natural rhythm by default. Sonic
+processes the inserted silence with the rest of the generated audio.
+
+W r48 można ustawić dodatkowe przerwy między słowami (0–300 ms), po frazie
+(0–500 ms) i po zdaniu (0–1000 ms). Domyślna wartość to 0 ms, a krok wynosi
+10 ms. Przy zerze silnik zachowuje naturalny rytm mowy. Sonic przetwarza
+dodatkową ciszę razem z pozostałym dźwiękiem.
 
 Release r47 adds a ×1–×10 speed multiplier with a default of ×3, preserving existing
 preferences. Bundled voice data now use r47. Both Polish dictionaries correct the

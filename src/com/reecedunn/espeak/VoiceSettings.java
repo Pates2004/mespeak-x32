@@ -33,6 +33,13 @@ public class VoiceSettings {
     public static final String PREF_PITCH = "espeak_pitch";
     public static final String PREF_PITCH_RANGE = "espeak_pitch_range";
     public static final String PREF_VOLUME = "espeak_volume";
+    static final int PAUSE_STEP_MS = 10;
+    static final int WORD_GAP_MAX_STEPS = 30;
+    static final int PHRASE_PAUSE_MAX_STEPS = 50;
+    static final int SENTENCE_PAUSE_MAX_STEPS = 100;
+    static final String PREF_WORD_GAP = "espeak_word_gap_steps";
+    static final String PREF_PHRASE_PAUSE = "espeak_phrase_pause_steps";
+    static final String PREF_SENTENCE_PAUSE = "espeak_sentence_pause_steps";
     public static final String PREF_PUNCTUATION_LEVEL = "espeak_punctuation_level";
     public static final String PREF_PUNCTUATION_CHARACTERS = "espeak_punctuation_characters";
     public static final String PREF_RATE_BOOST = "espeak_rate_boost";
@@ -218,6 +225,17 @@ public class VoiceSettings {
         } catch (ClassCastException error) {
             return fallback;
         }
+    }
+
+    static int getPauseSteps(SharedPreferences preferences, String key, int maximum) {
+        return clampRate(getRatePreferenceValue(preferences, key, 0), 0, maximum);
+    }
+
+    void applyPauses() {
+        mEngine.setPauses(
+                getPauseSteps(mPreferences, PREF_WORD_GAP, WORD_GAP_MAX_STEPS),
+                getPauseSteps(mPreferences, PREF_PHRASE_PAUSE, PHRASE_PAUSE_MAX_STEPS) * PAUSE_STEP_MS,
+                getPauseSteps(mPreferences, PREF_SENTENCE_PAUSE, SENTENCE_PAUSE_MAX_STEPS) * PAUSE_STEP_MS);
     }
 
     public int getPitch() {

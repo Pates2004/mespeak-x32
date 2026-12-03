@@ -46,6 +46,7 @@ public class SeekBarPreference extends DialogPreference implements SeekBar.OnSee
     private int mMin = 0;
     private int mMax = 100;
     private String mFormatter = "%s";
+    private int mDisplayMultiplier = 1;
     private String mRateMode = null;
     private int mRateMultiplier = VoiceSettings.RATE_BOOST_MULTIPLIER;
 
@@ -106,10 +107,14 @@ public class SeekBarPreference extends DialogPreference implements SeekBar.OnSee
         setMax(VoiceSettings.getRateSliderMaximum(mode, multiplier));
     }
 
+    public void setDisplayMultiplier(int multiplier) {
+        mDisplayMultiplier = multiplier;
+    }
+
     public String formatValue(int value) {
         final int displayValue = mRateMode == null ? Math.max(mMin, Math.min(mMax, value))
                 : VoiceSettings.getRateDisplayValue(mRateMode, value, mRateMultiplier);
-        return String.format(getFormatter(), Integer.toString(displayValue));
+        return String.format(getFormatter(), Integer.toString(displayValue * mDisplayMultiplier));
     }
 
     public String formatValue(String value) {
