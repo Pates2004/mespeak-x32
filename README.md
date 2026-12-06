@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r49. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r50. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r50 fixes the Polish nasal consonant in words such as “przeciętna”
+and “pamiętna”. The optional dictionary reads SATA as a word.
+
+W r50 poprawiono nosowe „n” w słowach takich jak „przeciętna” i „pamiętna”.
+Słownik alternatywny czyta SATA jako słowo.
 
 Release r49 gives all three additional pauses the same range, 0–1000 ms
 with 10 ms steps and a default of 0 ms.

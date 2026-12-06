@@ -141,7 +141,11 @@
 		ę	(g	EN
 		ę	(l	E
 		ę	(ł	E
-	i)	ę	(tna	E
+	// Keep oral e in the numeral families only.
+	pi)	ę	(tnaś	E
+	pi)	ę	(tnast	E
+	dziewi)	ę	(tnaś	E
+	dziewi)	ę	(tnast	E
 
 .group	 f
 		f		f

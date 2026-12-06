@@ -107,4 +107,4 @@ References: [WSJP: thirty](https://wsjp.pl/haslo/podglad/37651/trzydziesci),
 [UW: careful/colloquial stress](https://poradniajezykowa.uw.edu.pl/porady/jeszcze-raz-o-akcentowaniu-wyrazow-zakonczonych-na-ika-yka/),
 [Awramiuk: kolaż variants, p. 207](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/2573/1/Polszczyzna_Mazowsza_i_Podlasia_tom_XVIII.pdf).
 
-The alternative reads via and the technical abbreviations USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, SATA, DVI, VGA, SSD and HDD letter by letter. The standard dictionary reads via as one word.
+The alternative reads via and the technical abbreviations USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD and HDD letter by letter. Both dictionaries read SATA and ATA as words. The standard dictionary reads via as one word.

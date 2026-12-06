@@ -67,7 +67,7 @@ if (@(Get-ChildItem -LiteralPath $legacySource -File).Count -ne 2) {
 }
 $legacyList = Read-DictionarySource (Join-Path $legacySource 'pl_list')
 $defaultList = $legacyList
-$legacySpelling = @('usb', 'hdmi', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda', 'spi', 'scsi', 'sata', 'dvi', 'vga', 'ssd', 'hdd')
+$legacySpelling = @('usb', 'hdmi', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda', 'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd')
 $viaPattern = "(?m)^via\tf'aw\|\|i\|\|a\n"
 if ([regex]::Matches($defaultList, $viaPattern).Count -ne 1) { throw 'Expected one alternative via spelling.' }
 $defaultList = [regex]::Replace($defaultList, $viaPattern, '')

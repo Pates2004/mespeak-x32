@@ -30,7 +30,6 @@ gpio	$abbrev
 nvda	$abbrev
 spi	$abbrev
 scsi	$abbrev
-sata	$abbrev
 dvi	$abbrev
 vga	$abbrev
 ssd	$abbrev
