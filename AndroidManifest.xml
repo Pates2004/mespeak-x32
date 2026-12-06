@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="52"
-    android:versionName="1.44.05-r52" >
+    android:versionCode="53"
+    android:versionName="1.44.05-r53" >
 
     <uses-feature
         android:name="android.hardware.touchscreen"

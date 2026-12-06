@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r52. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r53. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r53 pronounces separate a and u vowels in Paulin, Paulina,
+Paulinka and their inflections, regardless of capitalization.
+
+W r53 a i u w wyrazach Paulin, Paulina i Paulinka są czytane osobno,
+także w odmianach i niezależnie od wielkości liter.
 
 Release r52 pronounces both written l letters in “paullinia” and its forms.
 
