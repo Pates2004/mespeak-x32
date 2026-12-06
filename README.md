@@ -6,8 +6,12 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r51. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r52. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r52 pronounces both written l letters in “paullinia” and its forms.
+
+W r52 zapis ll w „paullinia” i jego odmianie jest czytany jako dwa l.
 
 Release r51 pronounces both spellings of the Polish plant name “paulinia”
 and “paullinia” with one l.

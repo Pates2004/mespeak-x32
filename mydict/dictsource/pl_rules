@@ -3,7 +3,7 @@
 // Spelling to phoneme words and exceptions for Polish
 
 .L01	ka ki ce kę ką ko kach kom
-.L02	a e ę ą i o om ach ami j	// paullinia inflection
+//.L02	a i ę ą o
 
 //.L03	a em ie owi o
 
@@ -324,8 +324,6 @@
 
 .group	 l
 		l		l
-	// Polish plant name: both paulinia and paullinia have one l.
-	_pau)	ll	(iniL02_	l
 		l	(_	l_
 		li	(A	lj
 	_po)	li	(A	li
