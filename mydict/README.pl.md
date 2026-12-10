@@ -113,7 +113,7 @@ Dodatkowe podstawy akcentowania: [WSJP: satanista](https://wsjp.pl/haslo/podglad
 [UW: akcent staranny i potoczny](https://poradniajezykowa.uw.edu.pl/porady/jeszcze-raz-o-akcentowaniu-wyrazow-zakonczonych-na-ika-yka/),
 [Awramiuk: warianty kolażu, s. 207](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/2573/1/Polszczyzna_Mazowsza_i_Podlasia_tom_XVIII.pdf).
 
-Ten wariant literuje via oraz skróty techniczne USB, HDMI, AMD, MSI, CPU, GPU, NPU, FPU, APU, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI i ACPI, a także SDSC, SDHC, SDXC i SDUC. W nazwach microSD i pokrewnych „micro” brzmi tak samo jak samodzielny zapis „micro” w polskim głosie, a oznaczenie SD jest literowane. W nazwach miniSD przedrostek brzmi „mini”. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
+Ten wariant literuje via oraz skróty techniczne USB, HDMI, AMD, MSI, IBM, CPU, GPU, NPU, FPU, APU, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI i ACPI, a także SDSC, SDHC, SDXC i SDUC. W nazwach microSD i pokrewnych „micro” brzmi tak samo jak samodzielny zapis „micro” w polskim głosie, a oznaczenie SD jest literowane. W nazwach miniSD przedrostek brzmi „mini”. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
 
 Słownik literuje także OSX, OS X, ING, IP, IPA i IPX, w tym IP w IP67 i IPX w IPX4. Wpisy IP, IPA i IPX obejmują całe skróty.
 

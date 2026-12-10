@@ -23,6 +23,7 @@ usb	$abbrev
 hdmi	$abbrev
 amd	$abbrev
 msi	$abbrev
+ibm	$abbrev $only
 cpu	$abbrev
 gpu	$abbrev
 npu	$abbrev
