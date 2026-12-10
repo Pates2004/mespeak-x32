@@ -21,6 +21,13 @@ etc	$abbrev
 via	f'aw||i||a
 usb	$abbrev
 hdmi	$abbrev
+amd	$abbrev
+msi	$abbrev
+cpu	$abbrev
+gpu	$abbrev
+npu	$abbrev
+fpu	$abbrev
+apu	$abbrev
 pci	$abbrev
 pcie	$abbrev
 nvme	$abbrev

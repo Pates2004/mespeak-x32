@@ -68,7 +68,7 @@ if (@(Get-ChildItem -LiteralPath $legacySource -File).Count -ne 2) {
 $legacyList = Read-DictionarySource (Join-Path $legacySource 'pl_list')
 $defaultList = $legacyList
 $legacyOnlyWords = @(
-    'via', 'usb', 'hdmi', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda',
+    'via', 'usb', 'hdmi', 'amd', 'msi', 'cpu', 'gpu', 'npu', 'fpu', 'apu', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda',
     'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd', 'sd', 'rsmmc', 'microsd', '(micro sd)',
     'emmc', 'sdio', 'cnvi', 'ahci', 'acpi',
     'sdsc', 'sdhc', 'sdxc', 'sduc', 'microsdhc', '(micro sdhc)', 'microsdxc', '(micro sdxc)',
