@@ -72,6 +72,7 @@ $legacyOnlyWords = @(
     'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd', 'sd', 'rsmmc', 'microsd', '(micro sd)',
     'emmc', 'sdio', 'cnvi', 'ahci', 'acpi',
     'osx', '(os x)', 'ing', 'ipx', 'ip', 'ipa',
+    'udp', 'icmp', 'upnp', 'iso', '(. iso)', 'nat',
     'sdsc', 'sdhc', 'sdxc', 'sduc', 'microsdhc', '(micro sdhc)', 'microsdxc', '(micro sdxc)',
     'microsduc', '(micro sduc)', 'minisd', '(mini sd)', 'minisdhc', '(mini sdhc)'
 )

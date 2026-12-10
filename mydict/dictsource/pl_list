@@ -34,6 +34,11 @@ ing	$abbrev $only
 ipx	$abbrev $only
 ip	$abbrev $only
 ipa	$abbrev $only
+udp	$abbrev $only
+icmp	$abbrev $only
+upnp	$abbrev $only
+iso	$abbrev $only
+nat	$abbrev $allcaps $only
 pci	$abbrev
 pcie	$abbrev
 nvme	$abbrev
@@ -270,6 +275,7 @@ _‼	pOdv'ujny||_:vykS'ykn^ik
 _₠	zn'ak||_:val'uty||_:'EwRO
 
 .	kR'Opka	$max3
+(. iso)	kR'Opka||'isO
 ~	t'ylda
 =	R'uvna||_:S;E	$max3
 /	sl'ES	$max3
