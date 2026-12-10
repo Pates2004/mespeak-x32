@@ -34,29 +34,29 @@ dvi	$abbrev
 vga	$abbrev
 ssd	$abbrev
 hdd	$abbrev
-sd	'Es_:d'E
+sd	$abbrev
 rsmmc	$abbrev
-microsd	,Em||,i||ts'E||,ER||,O||,Es_:d'E
-(micro sd)	,Em||,i||ts'E||,ER||,O||,Es_:d'E
+microsd	m'ikRO||,Esd'E
+(micro sd)	m'ikRO||,Esd'E
 emmc	$abbrev
-sdio	'Es_:d'E||i||O
+sdio	$abbrev
 cnvi	$abbrev
 ahci	$abbrev
 acpi	$abbrev
-sdsc	'Es_:d'E||Es||ts'E
-sdhc	'Es_:d'E||x'a||ts'E
-sdxc	'Es_:d'E||iks||ts'E
-sduc	'Es_:d'E||u||ts'E
-microsdhc	,Em||,i||ts'E||,ER||,O||'Es_:d'E||x'a||ts'E
-(micro sdhc)	,Em||,i||ts'E||,ER||,O||'Es_:d'E||x'a||ts'E
-microsdxc	,Em||,i||ts'E||,ER||,O||'Es_:d'E||iks||ts'E
-(micro sdxc)	,Em||,i||ts'E||,ER||,O||'Es_:d'E||iks||ts'E
-microsduc	,Em||,i||ts'E||,ER||,O||'Es_:d'E||u||ts'E
-(micro sduc)	,Em||,i||ts'E||,ER||,O||'Es_:d'E||u||ts'E
-minisd	,Em||,i||,En||i||'Es_:d'E
-(mini sd)	,Em||,i||,En||i||'Es_:d'E
-minisdhc	,Em||,i||,En||i||'Es_:d'E||x'a||ts'E
-(mini sdhc)	,Em||,i||,En||i||'Es_:d'E||x'a||ts'E
+sdsc	$abbrev
+sdhc	$abbrev
+sdxc	$abbrev
+sduc	$abbrev
+microsdhc	m'ikRO||,Esd,Ex,ats'E
+(micro sdhc)	m'ikRO||,Esd,Ex,ats'E
+microsdxc	m'ikRO||,Esd,E,iksts'E
+(micro sdxc)	m'ikRO||,Esd,E,iksts'E
+microsduc	m'ikRO||,Esd,E,uts'E
+(micro sduc)	m'ikRO||,Esd,E,uts'E
+minisd	m'in^i;||,Esd'E
+(mini sd)	m'in^i;||,Esd'E
+minisdhc	m'in^i;||,Esd,Ex,ats'E
+(mini sdhc)	m'in^i;||,Esd,Ex,ats'E
 
 // Exact colloquial word: keep hard z before i ("ziko", not "źiko").
 ziko	z_,ikO
