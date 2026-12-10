@@ -67,21 +67,17 @@ if (@(Get-ChildItem -LiteralPath $legacySource -File).Count -ne 2) {
 }
 $legacyList = Read-DictionarySource (Join-Path $legacySource 'pl_list')
 $defaultList = $legacyList
-$legacySpelling = @('usb', 'hdmi', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda', 'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd', 'rsmmc', 'emmc', 'cnvi', 'ahci', 'acpi')
-$legacyOnlyEntries = @(
-    "via`tf'aw||i||a"
-    "sd`t'Es_:d'E"
-    "microsd`t,Em||,i||ts'E||,ER||,O||,Es_:d'E"
-    "(micro sd)`t,Em||,i||ts'E||,ER||,O||,Es_:d'E"
-    "sdio`t'Es_:d'E||i||O"
+$legacyOnlyWords = @(
+    'via', 'usb', 'hdmi', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda',
+    'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd', 'sd', 'rsmmc', 'microsd', '(micro sd)',
+    'emmc', 'sdio', 'cnvi', 'ahci', 'acpi',
+    'sdsc', 'sdhc', 'sdxc', 'sduc', 'microsdhc', '(micro sdhc)', 'microsdxc', '(micro sdxc)',
+    'microsduc', '(micro sduc)', 'minisd', '(mini sd)', 'minisdhc', '(mini sdhc)'
 )
-foreach ($word in $legacySpelling) {
-    $legacyOnlyEntries += $word + "`t" + '$abbrev'
-}
-foreach ($entry in $legacyOnlyEntries) {
-    $pattern = '(?m)^' + [regex]::Escape($entry) + '\n'
+foreach ($word in $legacyOnlyWords) {
+    $pattern = '(?m)^' + [regex]::Escape($word) + '\t[^\n]+\n'
     if ([regex]::Matches($defaultList, $pattern).Count -ne 1) {
-        throw "Expected one alternative spelling entry: $entry"
+        throw "Expected one alternative spelling entry: $word"
     }
     $defaultList = [regex]::Replace($defaultList, $pattern, '')
 }

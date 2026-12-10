@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r54. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r55. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r55 updates the optional Polish dictionary with more SD card
+abbreviations, including SDHC, microSDXC and miniSD.
+
+W r55 opcjonalny słownik literuje więcej oznaczeń kart SD,
+m.in. SDHC, microSDXC i miniSD.
 
 Release r54 extends the separate a and u vowels to every Polish word starting
 with Paulin. The optional dictionary spells additional technical abbreviations.
