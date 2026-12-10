@@ -30,7 +30,7 @@ npu	$abbrev
 fpu	$abbrev
 apu	$abbrev
 osx	$abbrev $only
-(os x)	,O,Es'iks	$allcaps
+(os x)	,O,Es'iks
 ing	$abbrev $only
 ipx	$abbrev $only
 ip	$abbrev $only
