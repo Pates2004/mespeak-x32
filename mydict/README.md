@@ -108,3 +108,5 @@ References: [WSJP: thirty](https://wsjp.pl/haslo/podglad/37651/trzydziesci),
 [Awramiuk: kolaż variants, p. 207](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/2573/1/Polszczyzna_Mazowsza_i_Podlasia_tom_XVIII.pdf).
 
 The alternative reads via and the technical abbreviations USB, HDMI, AMD, MSI, CPU, GPU, NPU, FPU, APU, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI and ACPI letter by letter, as well as SDSC, SDHC, SDXC and SDUC. In microSD and related names it reads micro as the same word typed on its own in the Polish voice, then spells the SD designation. In miniSD it pronounces mini as a word. Both dictionaries read SATA and ATA as words. The standard dictionary reads via as one word.
+
+The dictionary also spells OSX, OS X, ING, IPX and IP, including in IPX4 and IP67. Ip and Ip Man keep the surname pronunciation. The IP entry matches the whole abbreviation.

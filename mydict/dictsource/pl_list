@@ -28,6 +28,14 @@ gpu	$abbrev
 npu	$abbrev
 fpu	$abbrev
 apu	$abbrev
+osx	$abbrev $only
+(os x)	,O,Es'iks	$allcaps
+ing	$abbrev $only
+ipx	$abbrev $only
+ip	$abbrev $only
+ip	'ip	$capital $only
+ip	$abbrev $allcaps $only
+(ip man)	'ip||m'an_
 pci	$abbrev
 pcie	$abbrev
 nvme	$abbrev

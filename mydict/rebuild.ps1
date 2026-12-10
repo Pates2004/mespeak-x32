@@ -71,13 +71,15 @@ $legacyOnlyWords = @(
     'via', 'usb', 'hdmi', 'amd', 'msi', 'cpu', 'gpu', 'npu', 'fpu', 'apu', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda',
     'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd', 'sd', 'rsmmc', 'microsd', '(micro sd)',
     'emmc', 'sdio', 'cnvi', 'ahci', 'acpi',
+    'osx', '(os x)', 'ing', 'ipx', 'ip', '(ip man)',
     'sdsc', 'sdhc', 'sdxc', 'sduc', 'microsdhc', '(micro sdhc)', 'microsdxc', '(micro sdxc)',
     'microsduc', '(micro sduc)', 'minisd', '(mini sd)', 'minisdhc', '(mini sdhc)'
 )
 foreach ($word in $legacyOnlyWords) {
     $pattern = '(?m)^' + [regex]::Escape($word) + '\t[^\n]+\n'
-    if ([regex]::Matches($defaultList, $pattern).Count -ne 1) {
-        throw "Expected one alternative spelling entry: $word"
+    $expectedCount = if ($word -ceq 'ip') { 3 } else { 1 }
+    if ([regex]::Matches($defaultList, $pattern).Count -ne $expectedCount) {
+        throw "Expected $expectedCount alternative spelling entries: $word"
     }
     $defaultList = [regex]::Replace($defaultList, $pattern, '')
 }
