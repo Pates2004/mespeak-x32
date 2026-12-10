@@ -34,6 +34,15 @@ dvi	$abbrev
 vga	$abbrev
 ssd	$abbrev
 hdd	$abbrev
+sd	'Es_:d'E
+rsmmc	$abbrev
+microsd	,Em||,i||ts'E||,ER||,O||,Es_:d'E
+(micro sd)	,Em||,i||ts'E||,ER||,O||,Es_:d'E
+emmc	$abbrev
+sdio	'Es_:d'E||i||O
+cnvi	$abbrev
+ahci	$abbrev
+acpi	$abbrev
 
 // Exact colloquial word: keep hard z before i ("ziko", not "źiko").
 ziko	z_,ikO

@@ -113,4 +113,4 @@ Dodatkowe podstawy akcentowania: [WSJP: satanista](https://wsjp.pl/haslo/podglad
 [UW: akcent staranny i potoczny](https://poradniajezykowa.uw.edu.pl/porady/jeszcze-raz-o-akcentowaniu-wyrazow-zakonczonych-na-ika-yka/),
 [Awramiuk: warianty kolażu, s. 207](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/2573/1/Polszczyzna_Mazowsza_i_Podlasia_tom_XVIII.pdf).
 
-Ten wariant literuje via oraz skróty techniczne USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD i HDD. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
+Ten wariant literuje via oraz skróty techniczne USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, microSD, eMMC, SDIO, CNVi, AHCI i ACPI. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
