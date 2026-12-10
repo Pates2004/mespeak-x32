@@ -30,7 +30,6 @@ npu	$abbrev
 fpu	$abbrev
 apu	$abbrev
 osx	$abbrev $only
-(os x)	,O,Es'iks
 ing	$abbrev $only
 ipx	$abbrev $only
 ip	$abbrev $only
@@ -39,7 +38,6 @@ udp	$abbrev $only
 icmp	$abbrev $only
 upnp	$abbrev $only
 iso	$abbrev $only
-nat	$abbrev $allcaps $only
 pci	$abbrev
 pcie	$abbrev
 nvme	$abbrev

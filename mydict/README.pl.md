@@ -115,6 +115,6 @@ Dodatkowe podstawy akcentowania: [WSJP: satanista](https://wsjp.pl/haslo/podglad
 
 Ten wariant literuje via oraz skróty techniczne USB, HDMI, AMD, MSI, IBM, CPU, GPU, NPU, FPU, APU, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI i ACPI, a także SDSC, SDHC, SDXC i SDUC. W nazwach microSD i pokrewnych „micro” brzmi tak samo jak samodzielny zapis „micro” w polskim głosie, a oznaczenie SD jest literowane. W nazwach miniSD przedrostek brzmi „mini”. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
 
-Słownik literuje OSX i OS X, także zapisane małymi literami jako osx i os x. Literuje też ING, IP, IPA i IPX, w tym IP w IP67 i IPX w IPX4. Wpisy IP, IPA i IPX obejmują całe skróty.
+Słownik literuje łączny zapis OSX oraz jego małoliterową postać osx. Literuje też ING, IP, IPA i IPX, w tym IP w IP67 i IPX w IPX4. Wpisy IP, IPA i IPX obejmują całe skróty.
 
-Słownik literuje UDP, ICMP, UPNP i ISO oraz wielkoliterowy zapis NAT. Rozszerzenie .iso jest odczytywane jako „kropka iso”.
+Słownik literuje UDP, ICMP, UPNP i ISO. Rozszerzenie .iso jest odczytywane jako „kropka iso”.
