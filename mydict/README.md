@@ -46,7 +46,7 @@ later fixes, import `mydict/pl_dict` from the **new matching release/tag** after
 updating the app.
 
 The filename cleanup does not change the dictionary bytes or require a new
-installer. Current branches provide the ready-to-use `mydict/pl_dict`.
+installer. The main branch provides the ready-to-use dictionary for this engine as `mydict/pl_dict`.
 Historical Windows r40 / Android r44 and earlier tags still use `mydict/pl.dict`;
 when using those archived files directly, rename them to `pl_dict`.
 Android continues to accept the old `pl.dict` import alias as well.
@@ -107,4 +107,4 @@ References: [WSJP: thirty](https://wsjp.pl/haslo/podglad/37651/trzydziesci),
 [UW: careful/colloquial stress](https://poradniajezykowa.uw.edu.pl/porady/jeszcze-raz-o-akcentowaniu-wyrazow-zakonczonych-na-ika-yka/),
 [Awramiuk: kolaż variants, p. 207](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/2573/1/Polszczyzna_Mazowsza_i_Podlasia_tom_XVIII.pdf).
 
-The alternative reads via and the technical abbreviations USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI and ACPI letter by letter, as well as SDSC, SDHC, SDXC and SDUC. In microSD, miniSD and their variants, it pronounces micro and mini as words and spells the SD designation. Both dictionaries read SATA and ATA as words. The standard dictionary reads via as one word.
+The alternative reads via and the technical abbreviations USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI and ACPI letter by letter, as well as SDSC, SDHC, SDXC and SDUC. In microSD and related names it reads micro as the same word typed on its own in the Polish voice, then spells the SD designation. In miniSD it pronounces mini as a word. Both dictionaries read SATA and ATA as words. The standard dictionary reads via as one word.

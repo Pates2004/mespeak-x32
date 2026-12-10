@@ -11,10 +11,10 @@ engine and current Polish dictionary as the 64-bit edition.
 
 Release r56 reads micro and mini as words in microSD, miniSD and
 related card names in the optional Polish dictionary. The SD designation
-is still spelled letter by letter.
+is still spelled letter by letter. The [current mydict](mydict/README.md) reads micro as the same word typed on its own in the Polish voice.
 
 W r56 opcjonalny słownik czyta „mikro” i „mini” jako słowa w nazwach
-microSD, miniSD i pokrewnych, a końcowe oznaczenie SD literuje.
+microSD, miniSD i pokrewnych, a końcowe oznaczenie SD literuje. [Bieżący mydict](mydict/README.pl.md) czyta „micro” jak samodzielnie wpisane „micro” w polskim głosie.
 
 Release r55 updates the optional Polish dictionary with more SD card
 abbreviations, including SDHC, microSDXC and miniSD.

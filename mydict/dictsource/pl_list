@@ -36,8 +36,8 @@ ssd	$abbrev
 hdd	$abbrev
 sd	$abbrev
 rsmmc	$abbrev
-microsd	m'ikRO||,Esd'E
-(micro sd)	m'ikRO||,Esd'E
+microsd	m'itsRO||,Esd'E
+(micro sd)	m'itsRO||,Esd'E
 emmc	$abbrev
 sdio	$abbrev
 cnvi	$abbrev
@@ -47,12 +47,12 @@ sdsc	$abbrev
 sdhc	$abbrev
 sdxc	$abbrev
 sduc	$abbrev
-microsdhc	m'ikRO||,Esd,Ex,ats'E
-(micro sdhc)	m'ikRO||,Esd,Ex,ats'E
-microsdxc	m'ikRO||,Esd,E,iksts'E
-(micro sdxc)	m'ikRO||,Esd,E,iksts'E
-microsduc	m'ikRO||,Esd,E,uts'E
-(micro sduc)	m'ikRO||,Esd,E,uts'E
+microsdhc	m'itsRO||,Esd,Ex,ats'E
+(micro sdhc)	m'itsRO||,Esd,Ex,ats'E
+microsdxc	m'itsRO||,Esd,E,iksts'E
+(micro sdxc)	m'itsRO||,Esd,E,iksts'E
+microsduc	m'itsRO||,Esd,E,uts'E
+(micro sduc)	m'itsRO||,Esd,E,uts'E
 minisd	m'in^i;||,Esd'E
 (mini sd)	m'in^i;||,Esd'E
 minisdhc	m'in^i;||,Esd,Ex,ats'E

@@ -49,7 +49,7 @@ poprawki, po aktualizacji aplikacji zaimportuj `mydict/pl_dict` z **nowego,
 pasującego wydania/tagu**.
 
 Ujednolicenie nazwy nie zmienia zawartości słownika i nie wymaga nowego
-instalatora. Bieżące gałęzie udostępniają gotowy do użycia `mydict/pl_dict`.
+instalatora. Bieżąca gałąź main udostępnia zgodny z tym wydaniem, gotowy do użycia `mydict/pl_dict`.
 Historyczne tagi Windows r40 / Android r44 i starsze nadal mają `mydict/pl.dict`;
 przy bezpośrednim użyciu tych archiwalnych plików zmień nazwę na `pl_dict`.
 Android nadal przyjmuje także dawny alias importu `pl.dict`.
@@ -113,4 +113,4 @@ Dodatkowe podstawy akcentowania: [WSJP: satanista](https://wsjp.pl/haslo/podglad
 [UW: akcent staranny i potoczny](https://poradniajezykowa.uw.edu.pl/porady/jeszcze-raz-o-akcentowaniu-wyrazow-zakonczonych-na-ika-yka/),
 [Awramiuk: warianty kolażu, s. 207](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/2573/1/Polszczyzna_Mazowsza_i_Podlasia_tom_XVIII.pdf).
 
-Ten wariant literuje via oraz skróty techniczne USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI i ACPI, a także SDSC, SDHC, SDXC i SDUC. W nazwach kart microSD i miniSD oraz ich wariantach czyta „mikro” i „mini” jako słowa, a literuje oznaczenie SD. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
+Ten wariant literuje via oraz skróty techniczne USB, HDMI, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI i ACPI, a także SDSC, SDHC, SDXC i SDUC. W nazwach microSD i pokrewnych „micro” brzmi tak samo jak samodzielny zapis „micro” w polskim głosie, a oznaczenie SD jest literowane. W nazwach miniSD przedrostek brzmi „mini”. Oba słowniki czytają SATA i ATA jako słowa. Domyślny słownik czyta via jako jedno słowo.
