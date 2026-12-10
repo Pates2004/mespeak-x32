@@ -30,6 +30,8 @@ npu	$abbrev
 fpu	$abbrev
 apu	$abbrev
 osx	$abbrev $only
+ios	$abbrev $only
+epg	$abbrev $only
 ing	$abbrev $only
 ipx	$abbrev $only
 ip	$abbrev $only

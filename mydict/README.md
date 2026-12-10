@@ -109,6 +109,6 @@ References: [WSJP: thirty](https://wsjp.pl/haslo/podglad/37651/trzydziesci),
 
 The alternative reads via and the technical abbreviations USB, HDMI, AMD, MSI, IBM, CPU, GPU, NPU, FPU, APU, PCI, PCIe, NVMe, DSI, CSI, GPIO, NVDA, SPI, SCSI, DVI, VGA, SSD, HDD, SD, RSMMC, eMMC, SDIO, CNVi, AHCI and ACPI letter by letter, as well as SDSC, SDHC, SDXC and SDUC. In microSD and related names it reads micro as the same word typed on its own in the Polish voice, then spells the SD designation. In miniSD it pronounces mini as a word. Both dictionaries read SATA and ATA as words. The standard dictionary reads via as one word.
 
-The dictionary also spells the joined form OSX, including lowercase osx. It spells ING, IP, IPA and IPX, including IP in IP67 and IPX in IPX4. The IP, IPA and IPX entries match complete abbreviations.
+The dictionary also spells the joined form OSX, including lowercase osx. It spells ios, IOS, EPG, ING, IP, IPA and IPX, including IP in IP67 and IPX in IPX4. The IP, IPA and IPX entries match complete abbreviations.
 
 UDP, ICMP, UPNP and ISO are spelled letter by letter. The .iso filename extension keeps the ordinary word pronunciation.

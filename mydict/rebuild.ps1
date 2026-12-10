@@ -71,7 +71,7 @@ $legacyOnlyWords = @(
     'via', 'usb', 'hdmi', 'amd', 'msi', 'ibm', 'cpu', 'gpu', 'npu', 'fpu', 'apu', 'pci', 'pcie', 'nvme', 'dsi', 'csi', 'gpio', 'nvda',
     'spi', 'scsi', 'dvi', 'vga', 'ssd', 'hdd', 'sd', 'rsmmc', 'microsd', '(micro sd)',
     'emmc', 'sdio', 'cnvi', 'ahci', 'acpi',
-    'osx', 'ing', 'ipx', 'ip', 'ipa',
+    'osx', 'ios', 'epg', 'ing', 'ipx', 'ip', 'ipa',
     'udp', 'icmp', 'upnp', 'iso', '(. iso)',
     'sdsc', 'sdhc', 'sdxc', 'sduc', 'microsdhc', '(micro sdhc)', 'microsdxc', '(micro sdxc)',
     'microsduc', '(micro sduc)', 'minisd', '(mini sd)', 'minisdhc', '(mini sdhc)'
