@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r56. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r57. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Release r57 pronounces separate a and u in nauszny, nauszne,
+nausznik and related words in both Polish dictionaries.
+
+W r57 oba polskie słowniki rozdzielają a i u w wyrazach nauszny,
+nauszne, nausznik i ich odmianach.
 
 Release r56 reads micro and mini as words in microSD, miniSD and
 related card names in the optional Polish dictionary. The SD designation
