@@ -32,6 +32,7 @@ apu	$abbrev
 osx	$abbrev $only
 ios	$abbrev $only
 epg	$abbrev $only
+rca	$abbrev $only
 pla	$abbrev $only
 abs	$abbrev $only
 pet	$abbrev $only
