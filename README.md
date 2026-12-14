@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r57. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r58. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Both Polish dictionaries in r58 pronounce separate e and u in forms
+such as kreuje, kreująca and wykreuje.
+
+W r58 oba polskie słowniki rozdzielają e i u w formach takich jak
+kreuje, kreująca i wykreuje.
 
 Release r57 pronounces separate a and u in nauszny, nauszne,
 nausznik and related words in both Polish dictionaries.
