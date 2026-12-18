@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r58. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r59. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+In r59, both Polish dictionaries pronounce separate a and u in words
+such as hydraulik, hydraulika and hydrauliczny.
+
+W r59 oba polskie słowniki rozdzielają a i u w słowach takich jak
+hydraulik, hydraulika i hydrauliczny.
 
 Both Polish dictionaries in r58 pronounce separate e and u in forms
 such as kreuje, kreująca and wykreuje.
