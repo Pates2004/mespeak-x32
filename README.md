@@ -6,8 +6,14 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r59. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r60. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+In r60, both Polish dictionaries pronounce separate vowels in
+words such as laurka, neutralny, naumyślnie and niezaufany.
+
+W r60 oba polskie słowniki rozdzielają samogłoski w słowach takich jak
+laurka, neutralny, naumyślnie i niezaufany.
 
 In r59, both Polish dictionaries pronounce separate a and u in words
 such as hydraulik, hydraulika and hydrauliczny.
