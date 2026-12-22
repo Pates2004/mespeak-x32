@@ -111,4 +111,4 @@ The alternative reads via and the technical abbreviations USB, HDMI, AMD, MSI, I
 
 The dictionary also spells the joined form OSX, including lowercase osx. It spells ios, IOS, EPG, RCA, ING, IP, IPA and IPX, including IP in IP67 and IPX in IPX4. The IP, IPA and IPX entries match complete abbreviations.
 
-UDP, ICMP, UPNP and ISO are spelled letter by letter. The .iso filename extension keeps the ordinary word pronunciation. Standalone PLA, ABS, PET and PETG are spelled letter by letter, including lowercase.
+UDP, ICMP, UPNP and ISO are spelled letter by letter. The .iso filename extension keeps the ordinary word pronunciation. Standalone PLA, ABS and PETG are spelled letter by letter, including lowercase. The word pet is read as one word.

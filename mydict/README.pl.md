@@ -117,4 +117,4 @@ Ten wariant literuje via oraz skróty techniczne USB, HDMI, AMD, MSI, IBM, CPU, 
 
 Słownik literuje łączny zapis OSX oraz jego małoliterową postać osx. Literuje też ios, IOS, EPG, RCA, ING, IP, IPA i IPX, w tym IP w IP67 i IPX w IPX4. Wpisy IP, IPA i IPX obejmują całe skróty.
 
-Słownik literuje UDP, ICMP, UPNP i ISO. Rozszerzenie .iso jest odczytywane jako „kropka iso”. Samodzielne PLA, ABS, PET i PETG są literowane także małymi literami.
+Słownik literuje UDP, ICMP, UPNP i ISO. Rozszerzenie .iso jest odczytywane jako „kropka iso”. Samodzielne PLA, ABS i PETG są literowane także małymi literami. Wyraz pet jest czytany w całości.
