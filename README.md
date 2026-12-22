@@ -6,8 +6,12 @@
 
 `mespeak x32` is the 32-bit Android Text-to-Speech edition of
 [`mespeak`](https://github.com/Pates2004/mespeak), based on eSpeak
-1.44.05-r60. It keeps the same TTS service, settings, JNI integration, native
+1.44.05-r61. It keeps the same TTS service, settings, JNI integration, native
 engine and current Polish dictionary as the 64-bit edition.
+
+Both Polish dictionaries in r61 restore the earlier pronunciation of the neutral word family.
+
+W r61 oba polskie słowniki przywracają wcześniejszą wymowę rodziny neutral.
 
 In r60, both Polish dictionaries pronounce separate vowels in
 words such as laurka, neutralny, naumyślnie and niezaufany.
